@@ -7,7 +7,6 @@ import {
   SendIcon,
   RefreshCwIcon,
   CheckCircleIcon,
-  SparklesIcon,
   ShieldCheckIcon,
   UserIcon,
   PaperclipIcon,
@@ -175,8 +174,7 @@ export default function MyTickets({
                   >
                     {selectedTicket.status}
                   </span>
-                  <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-md flex items-center gap-1">
-                    <SparklesIcon className="w-3 h-3 text-indigo-500" />
+                  <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-md">
                     {selectedTicket.category}
                   </span>
                 </div>

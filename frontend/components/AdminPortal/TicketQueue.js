@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import {
   SearchIcon,
   FilterIcon,
-  SparklesIcon,
   ClockIcon,
   ChevronRightIcon,
   AlertCircleIcon,
@@ -308,8 +307,7 @@ export default function TicketQueue({ tickets, onSelectTicket, initialQuickFilte
                         {ticket.priority}
                       </span>
 
-                      <span className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center gap-1">
-                        <SparklesIcon className="w-3 h-3 text-indigo-500" />
+                      <span className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                         {ticket.category}
                       </span>
                     </div>

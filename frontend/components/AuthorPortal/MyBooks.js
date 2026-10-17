@@ -8,7 +8,6 @@ import {
   CheckCircleIcon,
   CheckIcon,
   ExternalLinkIcon,
-  SparklesIcon,
   ClockIcon,
   ArrowUpRightIcon,
   LayersIcon,

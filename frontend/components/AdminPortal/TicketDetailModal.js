@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import {
   XIcon,
-  SparklesIcon,
   SendIcon,
   ShieldCheckIcon,
+  BookOpenIcon,
   AlertCircleIcon,
   RefreshCwIcon,
   ClockIcon,
@@ -155,7 +155,7 @@ export default function TicketDetailModal({
             <div className="p-4 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/70 to-white dark:from-indigo-950/30 dark:to-zinc-900 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <SparklesIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <ShieldCheckIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span className="text-xs font-black text-indigo-900 dark:text-indigo-200 uppercase tracking-wider">
                     AI Auto-Classification
                   </span>
@@ -320,8 +320,8 @@ export default function TicketDetailModal({
                     : 'border-transparent text-zinc-400 hover:text-zinc-600'
                 }`}
               >
-                <SparklesIcon className="w-4 h-4" />
-                <span>AI Drafted Response & Reply</span>
+                <SendIcon className="w-4 h-4" />
+                <span>Drafted Response & Reply</span>
               </button>
 
               <button
@@ -347,7 +347,7 @@ export default function TicketDetailModal({
                 <div className="bg-gradient-to-r from-indigo-50/90 to-violet-50/70 dark:from-indigo-950/40 dark:to-zinc-900 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-4 space-y-2">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
                     <div className="flex items-center gap-2">
-                      <SparklesIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                      <BookOpenIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                       <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
                         Active Knowledge Base Rule ({ticket.category}):
                       </span>

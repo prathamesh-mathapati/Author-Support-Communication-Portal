@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { XIcon, CurrencyRupeeIcon, CheckCircleIcon, SparklesIcon, TrendingUpIcon } from '../Icons.js';
+import { XIcon, CurrencyRupeeIcon, CheckCircleIcon, TrendingUpIcon } from '../Icons.js';
 import { BOOKLEAF_KNOWLEDGE_BASE } from '../../lib/knowledgeBase.js';
 
 export default function RoyaltyCalculatorModal({ isOpen, onClose }) {

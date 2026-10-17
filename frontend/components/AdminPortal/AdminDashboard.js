@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import TicketQueue from './TicketQueue.js';
 import TicketDetailModal from './TicketDetailModal.js';
-import { SparklesIcon, ShieldCheckIcon, ActivityIcon, ClockIcon, AlertCircleIcon, CheckCircleIcon } from '../Icons.js';
+import { ShieldCheckIcon, ActivityIcon, ClockIcon, AlertCircleIcon, CheckCircleIcon } from '../Icons.js';
 
 export default function AdminDashboard({
   tickets,
@@ -44,8 +44,7 @@ export default function AdminDashboard({
                 <span>BookLeaf Operations Desk</span>
               </span>
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60 flex items-center gap-1">
-                <SparklesIcon className="w-3 h-3 text-indigo-500" />
-                AI Auto-Triage & Draft Active
+                Auto-Triage & Draft Active
               </span>
             </div>
 

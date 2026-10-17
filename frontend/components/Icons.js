@@ -2,7 +2,6 @@ import React from 'react';
 import {
   BookOpen,
   Ticket,
-  Sparkles,
   ShieldCheck,
   AlertCircle,
   CheckCircle2,
@@ -49,9 +48,6 @@ export function TicketIcon({ className = 'w-5 h-5', size = 20 }) {
   return <Ticket className={className} size={size} />;
 }
 
-export function SparklesIcon({ className = 'w-5 h-5', size = 20 }) {
-  return <Sparkles className={className} size={size} />;
-}
 
 export function ShieldCheckIcon({ className = 'w-5 h-5', size = 20 }) {
   return <ShieldCheck className={className} size={size} />;
