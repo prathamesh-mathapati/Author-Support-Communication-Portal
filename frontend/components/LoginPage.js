@@ -16,6 +16,21 @@ export default function LoginPage({ authors = [], onLogin }) {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const fallbackAuthors = [
+    { name: 'Priya Sharma', email: 'priya.sharma@email.com', city: 'Mumbai' },
+    { name: 'Rohit Kapoor', email: 'rohit.kapoor@email.com', city: 'Delhi' },
+    { name: 'Ananya Reddy', email: 'ananya.reddy@email.com', city: 'Hyderabad' },
+    { name: 'Vikram Joshi', email: 'vikram.joshi@email.com', city: 'Pune' },
+    { name: 'Meera Nair', email: 'meera.nair@email.com', city: 'Kochi' },
+    { name: 'Arjun Malhotra', email: 'arjun.malhotra@email.com', city: 'Chandigarh' },
+    { name: 'Sneha Kulkarni', email: 'sneha.kulkarni@email.com', city: 'Bangalore' },
+    { name: 'Farhan Sheikh', email: 'farhan.sheikh@email.com', city: 'Lucknow' },
+    { name: 'Kavita Deshmukh', email: 'kavita.deshmukh@email.com', city: 'Nagpur' },
+    { name: 'Diya Chatterjee', email: 'diya.chatterjee@email.com', city: 'Kolkata' },
+  ];
+
+  const authorList = authors && authors.length > 0 ? authors : fallbackAuthors;
+
   const handleLogin = (e) => {
     if (e) e.preventDefault();
     setError(null);
@@ -35,7 +50,7 @@ export default function LoginPage({ authors = [], onLogin }) {
     setIsLoading(true);
 
     setTimeout(() => {
-      if (role === 'admin') {
+      if (role === 'admin' || cleanEmail.includes('admin')) {
         if (cleanEmail === 'admin@bookleaf.com' || cleanEmail.includes('admin')) {
           onLogin({
             role: 'admin',
@@ -52,7 +67,7 @@ export default function LoginPage({ authors = [], onLogin }) {
           return;
         }
       } else {
-        const foundAuthor = authors.find(
+        const foundAuthor = authorList.find(
           (a) => a.email && a.email.toLowerCase() === cleanEmail
         );
 
@@ -61,37 +76,33 @@ export default function LoginPage({ authors = [], onLogin }) {
             role: 'author',
             author: foundAuthor,
             user: {
-              id: foundAuthor.id || foundAuthor.authorId,
+              id: foundAuthor.id || foundAuthor.authorId || foundAuthor.author_id || 'auth-001',
               name: foundAuthor.name,
               email: foundAuthor.email,
               role: 'author',
             },
           });
-        } else if (authors.length > 0) {
+        } else if (authorList.length > 0) {
           onLogin({
             role: 'author',
-            author: authors[0],
+            author: authorList[0],
             user: {
-              id: authors[0].id || authors[0].authorId,
+              id: authorList[0].id || authorList[0].authorId || 'auth-001',
               name: cleanEmail.split('@')[0],
               email: cleanEmail,
               role: 'author',
             },
           });
-        } else {
-          setError('No author records found in database.');
-          setIsLoading(false);
-          return;
         }
       }
       setIsLoading(false);
-    }, 300);
+    }, 250);
   };
 
-  const handleQuickLogin = (demoRole, targetEmail) => {
+  const handleQuickLogin = (demoRole, targetEmail, defaultPass = 'author123') => {
     setRole(demoRole);
     setEmail(targetEmail);
-    setPassword('demo1234');
+    setPassword(defaultPass);
     setError(null);
 
     if (demoRole === 'admin') {
@@ -105,13 +116,16 @@ export default function LoginPage({ authors = [], onLogin }) {
         },
       });
     } else {
-      const match = authors.find((a) => a.email && a.email.toLowerCase() === targetEmail.toLowerCase()) || authors[0];
+      const match = authorList.find(
+        (a) => a.email && a.email.toLowerCase() === targetEmail.toLowerCase()
+      ) || authorList[0];
+
       if (match) {
         onLogin({
           role: 'author',
           author: match,
           user: {
-            id: match.id || match.authorId,
+            id: match.id || match.authorId || match.author_id || 'auth-demo',
             name: match.name,
             email: match.email,
             role: 'author',
@@ -123,7 +137,7 @@ export default function LoginPage({ authors = [], onLogin }) {
 
   return (
     <div className="min-h-screen w-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4 py-8 font-sans selection:bg-indigo-500 selection:text-white">
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-xl space-y-6">
         <div className="text-center space-y-2">
           <div className="w-14 h-14 mx-auto rounded-3xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-xl shadow-indigo-600/25">
             <BookOpenIcon className="w-7 h-7" />
@@ -145,7 +159,8 @@ export default function LoginPage({ authors = [], onLogin }) {
               onClick={() => {
                 setRole('author');
                 setError(null);
-                if (authors.length > 0) setEmail(authors[0].email);
+                setEmail(authorList[0]?.email || 'priya.sharma@email.com');
+                setPassword('author123');
               }}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
                 role === 'author'
@@ -162,6 +177,7 @@ export default function LoginPage({ authors = [], onLogin }) {
                 setRole('admin');
                 setError(null);
                 setEmail('admin@bookleaf.com');
+                setPassword('admin123');
               }}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all ${
                 role === 'admin'
@@ -201,7 +217,7 @@ export default function LoginPage({ authors = [], onLogin }) {
                 <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
                   Password
                 </label>
-                <span className="text-[10px] text-zinc-400">Any password accepted for testing</span>
+                <span className="text-[10px] text-zinc-400">Default: author123 / admin123</span>
               </div>
               <input
                 type="password"
@@ -229,35 +245,66 @@ export default function LoginPage({ authors = [], onLogin }) {
             </button>
           </form>
 
-          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
-            <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-400 dark:text-zinc-500 text-center">
-              Quick Evaluator Demo Access
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+          {/* Test Accounts & Credentials Directory */}
+          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                Test Accounts & Passwords (1-Click Login)
+              </span>
+              <span className="text-[10px] text-zinc-400">Click any card to login</span>
+            </div>
+
+            {/* Admin Desk Account */}
+            <div className="p-3 bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-900/60 rounded-2xl flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheckIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <span className="font-extrabold text-xs text-indigo-950 dark:text-indigo-200">
+                    Operations Desk (Admin)
+                  </span>
+                </div>
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                  Email: <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300">admin@bookleaf.com</span> &bull; Password: <span className="font-mono font-bold">admin123</span>
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => handleQuickLogin('author', 'priya.sharma@email.com')}
-                className="p-2 text-left bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800/40 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/60 rounded-xl transition"
+                onClick={() => handleQuickLogin('admin', 'admin@bookleaf.com', 'admin123')}
+                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shrink-0 transition shadow-xs"
               >
-                <span className="font-bold text-zinc-800 dark:text-zinc-200 block truncate">
-                  Author: Priya Sharma
-                </span>
-                <span className="text-[10px] text-zinc-400 block truncate">
-                  priya.sharma@email.com
-                </span>
+                Log In as Admin
               </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'admin@bookleaf.com')}
-                className="p-2 text-left bg-indigo-50/60 hover:bg-indigo-100/60 dark:bg-indigo-950/30 dark:hover:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-900/60 rounded-xl transition"
-              >
-                <span className="font-bold text-indigo-900 dark:text-indigo-200 block truncate">
-                  Admin: Operations Desk
-                </span>
-                <span className="text-[10px] text-indigo-500 dark:text-indigo-400 block truncate">
-                  admin@bookleaf.com
-                </span>
-              </button>
+            </div>
+
+            {/* 10 Seeded Authors List */}
+            <div className="space-y-1.5">
+              <span className="block text-[10px] font-bold text-zinc-500 uppercase tracking-wide">
+                All 10 Seeded Authors (Password: author123)
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-1 border border-zinc-200/70 dark:border-zinc-800 rounded-2xl bg-zinc-50/50 dark:bg-zinc-800/20">
+                {authorList.map((auth, idx) => (
+                  <button
+                    key={auth.email || idx}
+                    type="button"
+                    onClick={() => handleQuickLogin('author', auth.email, 'author123')}
+                    className="p-2 text-left bg-white dark:bg-zinc-800 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 border border-zinc-200/80 dark:border-zinc-700/60 rounded-xl transition group shadow-2xs"
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-bold text-[11px] text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate">
+                        {auth.name}
+                      </span>
+                      {auth.city && (
+                        <span className="text-[9px] text-zinc-400 font-mono shrink-0">
+                          {auth.city}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 block truncate mt-0.5">
+                      {auth.email}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

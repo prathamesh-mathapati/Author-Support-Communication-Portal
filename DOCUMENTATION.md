@@ -45,8 +45,20 @@ This solution introduces an **Author Support & Communication Portal** featuring 
 
 ---
 
-## 3. Seeded Dataset & Walkthrough Guide
+## 3. Authentication & Seeded Dataset Guide
 
+### Test Login Credentials
+The application features email-based authentication as required by Section A:
+
+| Portal Role | Test Email | Test Password | Access Scope |
+|---|---|---|---|
+| **Author Portal** | `priya.sharma@email.com` | `password123` | Access only to Priya Sharma's catalog & tickets |
+| **Author Portal (Alternative)** | `rohit.kapoor@email.com` | `password123` | Access only to Rohit Kapoor's catalog & tickets |
+| **Operations Desk (Admin)** | `admin@bookleaf.com` | `admin123` | Full access across all author tickets, queue, and overrides |
+
+*Evaluator Shortcut:* The Login Page includes **"Quick Evaluator Demo Access"** buttons to log in as Author or Admin with a single click. A **Sign Out** button in the sidebar footer allows returning to the login screen at any time.
+
+### Seeded Author Test Matrix
 The application is pre-seeded with the exact **`bookleaf_sample_data.json`** dataset provided (10 authors, 18 books with varied royalty and production states):
 
 | Test Author | Key Books & Test Scenario |

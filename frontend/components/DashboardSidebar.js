@@ -7,8 +7,6 @@ import {
   UserIcon,
   RefreshCwIcon,
   CheckCircleIcon,
-  SunIcon,
-  MoonIcon,
   LayoutDashboardIcon,
   TicketIcon,
   CurrencyRupeeIcon,
@@ -27,8 +25,6 @@ export default function DashboardSidebar({
   onAuthorChange,
   backendConnected,
   onResetData,
-  isDarkMode,
-  onToggleDarkMode,
   isOpen,
   onCloseMobile,
   openTicketCount = 0,
@@ -271,15 +267,6 @@ export default function DashboardSidebar({
             </span>
 
             <div className="flex items-center gap-1">
-              <button
-                id="sidebar-theme-toggle"
-                onClick={onToggleDarkMode}
-                className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-lg transition"
-                title={isDarkMode ? 'Switch to Light' : 'Switch to Dark'}
-              >
-                {isDarkMode ? <SunIcon className="w-4 h-4 text-amber-400" /> : <MoonIcon className="w-4 h-4 text-indigo-600" />}
-              </button>
-
 
               <button
                 onClick={onResetData}

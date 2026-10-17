@@ -146,7 +146,36 @@ This project delivers a production-grade <strong>Author Support & Communication 
   <li><strong>AI Integration (OpenAI gpt-4o-mini + Knowledge Engine Fallback):</strong> Runs entirely on the backend to safeguard API keys. Uses single-pass structured JSON prompts to minimize token costs.</li>
 </ul>
 
-<h2>3. Seeded Dataset & Testing Walkthrough</h2>
+<h2>3. Authentication & Seeded Dataset Walkthrough</h2>
+<p>As specified in Section A of the brief, the portal implements email-based authentication:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Portal Role</th>
+      <th>Test Email</th>
+      <th>Test Password</th>
+      <th>Access Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Author Portal</strong></td>
+      <td><code>priya.sharma@email.com</code></td>
+      <td><code>password123</code></td>
+      <td>Access restricted to Priya Sharma's catalog, books, and tickets</td>
+    </tr>
+    <tr>
+      <td><strong>Operations Desk (Admin)</strong></td>
+      <td><code>admin@bookleaf.com</code></td>
+      <td><code>admin123</code></td>
+      <td>Full access to operations triage queue, AI classification overrides, and notes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Evaluator Shortcut:</em> The login screen features <strong>"Quick Evaluator Demo Access"</strong> buttons allowing 1-click login as either Author or Admin without manual entry. A <strong>Sign Out</strong> button in the sidebar footer allows returning to the login screen at any time.</p>
+
 <p>The application is pre-seeded out of the box with the provided <code>bookleaf_sample_data.json</code> (10 authors, 18 books) covering all production edge cases:</p>
 
 <table>

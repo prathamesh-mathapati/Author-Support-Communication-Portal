@@ -28,7 +28,6 @@ export default function Home() {
   const [isRoyaltyCalcOpen, setIsRoyaltyCalcOpen] = useState(false);
   const [isSubmitTicketOpen, setIsSubmitTicketOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   const [mounted, setMounted] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -37,16 +36,8 @@ export default function Home() {
   useEffect(() => {
     setMounted(true);
     if (typeof window !== 'undefined') {
-      const isDark =
-        document.documentElement.classList.contains('dark') ||
-        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) ||
-        localStorage.theme === 'dark';
-      setIsDarkMode(isDark);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.remove('dark');
+      localStorage.theme = 'light';
 
       try {
         const savedAuth = localStorage.getItem('bookleaf_auth');
@@ -66,18 +57,6 @@ export default function Home() {
       }
     }
   }, []);
-
-  const toggleDarkMode = () => {
-    const nextDark = !isDarkMode;
-    setIsDarkMode(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.theme = 'light';
-    }
-  };
 
   const showToast = (message, type = 'success') => {
     setToastMessage({ message, type });
@@ -347,8 +326,6 @@ export default function Home() {
         onAuthorChange={setSelectedAuthor}
         backendConnected={backendConnected}
         onResetData={handleResetData}
-        isDarkMode={isDarkMode}
-        onToggleDarkMode={toggleDarkMode}
         isOpen={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
         openTicketCount={openTicketCount}
