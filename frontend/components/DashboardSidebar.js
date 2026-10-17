@@ -99,38 +99,27 @@ export default function DashboardSidebar({
           </div>
 
           {}
-          <div className="mt-4 p-1 bg-zinc-100 dark:bg-zinc-800/80 rounded-2xl flex items-center text-xs font-bold border border-zinc-200/60 dark:border-zinc-700/60">
-            <button
-              id="sidebar-role-author"
-              onClick={() => {
-                onRoleChange('author');
-                onViewChange('overview');
-              }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl transition-all ${
-                currentRole === 'author'
-                  ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm font-extrabold'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300'
-              }`}
-            >
-              <UserIcon className="w-3.5 h-3.5" />
-              <span>Author</span>
-            </button>
-            <button
-              id="sidebar-role-admin"
-              onClick={() => {
-                onRoleChange('admin');
-                onViewChange('all');
-              }}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl transition-all ${
-                currentRole === 'admin'
-                  ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm font-extrabold'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300'
-              }`}
-            >
-              <ShieldCheckIcon className="w-3.5 h-3.5" />
-              <span>Admin Desk</span>
-            </button>
-          </div>
+          {currentRole === 'author' ? (
+            <div className="mt-4 p-2 bg-indigo-50 border border-indigo-200/70 rounded-xl flex items-center justify-between text-xs font-bold text-indigo-700">
+              <div className="flex items-center gap-1.5">
+                <UserIcon className="w-4 h-4 text-indigo-600" />
+                <span>Author Portal</span>
+              </div>
+              <span className="text-[10px] font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">
+                Author
+              </span>
+            </div>
+          ) : (
+            <div className="mt-4 p-2 bg-amber-50 border border-amber-200/70 rounded-xl flex items-center justify-between text-xs font-bold text-amber-900">
+              <div className="flex items-center gap-1.5">
+                <ShieldCheckIcon className="w-4 h-4 text-amber-600" />
+                <span>Operations Desk</span>
+              </div>
+              <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
+                Staff
+              </span>
+            </div>
+          )}
         </div>
 
         {}
@@ -212,29 +201,9 @@ export default function DashboardSidebar({
                     <CheckCircleIcon className="w-3 h-3 text-emerald-500 shrink-0" />
                   </div>
                   <span className="text-[10px] text-zinc-400 truncate block">
-                    {selectedAuthor.city || 'Author'} • {selectedAuthor.id}
+                    {selectedAuthor.email || `${selectedAuthor.id}`}
                   </span>
                 </div>
-              </div>
-
-              {}
-              <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-700/60 flex items-center justify-between text-[11px]">
-                <span className="text-zinc-400 font-medium">Switch Profile:</span>
-                <select
-                  id="sidebar-author-select"
-                  value={selectedAuthor.id}
-                  onChange={(e) => {
-                    const found = authors.find((a) => a.id === e.target.value);
-                    if (found) onAuthorChange(found);
-                  }}
-                  className="bg-transparent font-bold text-indigo-600 dark:text-indigo-400 outline-none cursor-pointer max-w-[120px] truncate"
-                >
-                  {authors.map((a) => (
-                    <option key={a.id} value={a.id} className="dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
               </div>
             </div>
           )}
