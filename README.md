@@ -4,6 +4,9 @@ An AI-assisted communication and ticket management platform designed for **BookL
 
 Built for the **BookLeaf Publishing Full-Stack Developer Technical Assignment**.
 
+- **Live Demo:** [https://bookleaf-prathamesh.vercel.app/](https://bookleaf-prathamesh.vercel.app/)
+- **GitHub Repository:** [https://github.com/prathamesh-mathapati/Author-Support-Communication-Portal](https://github.com/prathamesh-mathapati/Author-Support-Communication-Portal)
+
 ---
 
 ## 📑 Table of Contents

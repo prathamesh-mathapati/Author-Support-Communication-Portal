@@ -1,0 +1,324 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>BookLeaf Publishing - Technical Assignment Submission</title>
+<style>
+  body {
+    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+    margin: 40px;
+    max-width: 850px;
+  }
+  h1 {
+    color: #3730a3;
+    font-size: 22pt;
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+  .subtitle {
+    color: #4b5563;
+    font-size: 13pt;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .meta-box {
+    background-color: #f8fafc;
+    border-left: 4px solid #4338ca;
+    padding: 12px 16px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+  }
+  .meta-item {
+    margin: 4px 0;
+    font-size: 10.5pt;
+  }
+  .meta-item strong {
+    color: #1e1b4b;
+  }
+  h2 {
+    color: #4338ca;
+    font-size: 15pt;
+    margin-top: 28px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 5px;
+    font-weight: 700;
+  }
+  h3 {
+    color: #1e1b4b;
+    font-size: 12pt;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  p, li {
+    font-size: 10.5pt;
+    color: #374151;
+  }
+  ul {
+    margin-top: 6px;
+    margin-bottom: 12px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    color: #0f172a;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  code, pre {
+    font-family: Consolas, 'Courier New', monospace;
+    background-color: #f1f5f9;
+    font-size: 9.5pt;
+  }
+  pre {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    background-color: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 9pt;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  a {
+    color: #4338ca;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<h1>BookLeaf Publishing</h1>
+<p class="subtitle">Technical Assignment Submission — Full Stack Developer Position<br>
+<strong>Document:</strong> Author Support & Communication Portal</p>
+
+<div class="meta-box">
+  <div class="meta-item"><strong>Candidate Name:</strong> Prathamesh Mathapati</div>
+  <div class="meta-item"><strong>Live Application Demo:</strong> <a href="https://bookleaf-prathamesh.vercel.app/" target="_blank">https://bookleaf-prathamesh.vercel.app/</a></div>
+  <div class="meta-item"><strong>Public GitHub Repository:</strong> <a href="https://github.com/prathamesh-mathapati/Author-Support-Communication-Portal" target="_blank">https://github.com/prathamesh-mathapati/Author-Support-Communication-Portal</a></div>
+  <div class="meta-item"><strong>Primary Tech Stack:</strong> Next.js 16 (App Router), React, Node.js, Express, MongoDB Atlas, OpenAI (gpt-4o-mini)</div>
+</div>
+
+<h2>1. Executive Summary & Problem Context</h2>
+<p>
+BookLeaf Publishing is a leading self-publishing company processing 1,200+ titles monthly across a catalog of 22,000+ books. Handling author communications at scale—specifically questions regarding quarterly royalties, ISBN assignment errors, retail channel distribution, and print quality—has historically created backlogs and inconsistent messaging.
+</p>
+<p>
+This project delivers a production-grade <strong>Author Support & Communication Portal</strong> with two role-tailored interfaces:
+</p>
+<ul>
+  <li><strong>Author-Facing Dashboard:</strong> Transparent book catalog metrics (copies sold, royalty earned, paid, pending under BookLeaf's 80/20 net-profit split), ticket submission with optional attachments, and near-real-time conversation updates.</li>
+  <li><strong>Admin Operations Desk:</strong> Central multi-filter triage queue with automatic AI classification into BookLeaf's 6 categories, urgency priority scoring, and AI-drafted responses grounded strictly in the BookLeaf Knowledge Base.</li>
+</ul>
+
+<h2>2. System Architecture</h2>
+<p>The system is built with a clear separation of concerns, strict API security, and high reliability:</p>
+<ul>
+  <li><strong>Frontend (Next.js 16 + React + Tailwind CSS):</strong> Clean, professional, enterprise-grade design without generic placeholders or AI gimmick styling. Uses an adaptive 4-second polling engine for reliable real-time updates.</li>
+  <li><strong>Backend API (Node.js + Express):</strong> RESTful conventions, route protection, strict input validation, and unified JSON responses.</li>
+  <li><strong>Database Layer (MongoDB Atlas + In-Memory Fallback):</strong> Stores author accounts, catalog titles, tickets, threaded messages, and internal notes. Automatically falls back to an in-memory sample dataset if database connectivity is offline.</li>
+  <li><strong>AI Integration (OpenAI gpt-4o-mini + Knowledge Engine Fallback):</strong> Runs entirely on the backend to safeguard API keys. Uses single-pass structured JSON prompts to minimize token costs.</li>
+</ul>
+
+<h2>3. Seeded Dataset & Testing Walkthrough</h2>
+<p>The application is pre-seeded out of the box with the provided <code>bookleaf_sample_data.json</code> (10 authors, 18 books) covering all production edge cases:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Author Name</th>
+      <th>Key Books</th>
+      <th>Operational Test Scenario</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ananya Roy</strong></td>
+      <td>Whispers of the Wind</td>
+      <td>Delayed royalty payout scenario (4 months overdue beyond quarterly cycle).</td>
+    </tr>
+    <tr>
+      <td><strong>Vikram Mehta</strong></td>
+      <td>Shadows Over Delhi</td>
+      <td>Defective author copies (blurry images, binding defects) triggering free reprint policy.</td>
+    </tr>
+    <tr>
+      <td><strong>Arjun Patel</strong></td>
+      <td>Echoes of Eternity</td>
+      <td>Critical ISBN mismatch on Amazon vs physical copy (48-hour resolution SLA).</td>
+    </tr>
+    <tr>
+      <td><strong>Dr. Priya Nair</strong></td>
+      <td>Chronicles of Silent Hills</td>
+      <td>Amazon India "Currently Unavailable" stock sync issue (24–48h distribution sync).</td>
+    </tr>
+    <tr>
+      <td><strong>Kabir Das</strong></td>
+      <td>Rhythms of the Soul</td>
+      <td>Manuscript in typesetting stage for 3+ weeks.</td>
+    </tr>
+    <tr>
+      <td><strong>Sneha Sen</strong></td>
+      <td>The Art of Resilience</td>
+      <td>Royalty computation breakdown request (200 copies sold, ₹3,000 net profit).</td>
+    </tr>
+    <tr>
+      <td><strong>Meera Krishnan</strong></td>
+      <td>Flavors of Malabar</td>
+      <td>₹840 royalty balance below ₹1,000 threshold (automatic quarterly rollover).</td>
+    </tr>
+    <tr>
+      <td><strong>Neha Joshi</strong></td>
+      <td>Midnight Musings</td>
+      <td>In-production manuscript (Cover Design milestone approval).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. AI Integration Strategy</h2>
+
+<h3>A. Prompt Engineering & Tone Guidelines</h3>
+<p>
+Prompts are grounded in the official BookLeaf Knowledge Base and calibrated to BookLeaf's empathetic, author-as-partner communication standard:
+</p>
+<ul>
+  <li><strong>Specific Factual Details:</strong> AI responses cite BookLeaf's exact operating policies: 80/20 net profit split, ₹1,000 threshold, quarterly payment within 45 days, 5–7 business days reprint turnaround, and 24–48h retail stock sync.</li>
+  <li><strong>Direct Ownership:</strong> Prompt rules mandate that BookLeaf takes full responsibility for delays or ISBN errors without corporate deflection.</li>
+  <li><strong>Actionable Timelines:</strong> Every response ends with a specific SLA commitment (e.g., "Our production desk will update you within 48 hours") and a clear next step.</li>
+</ul>
+
+<h3>B. Single-Pass Structured Output & Cost Management</h3>
+<p>
+To prevent excessive token usage and eliminate chained LLM latency, the backend executes a single prompt utilizing <code>response_format: { type: "json_object" }</code> with <code>temperature: 0.2</code>. In one call, the model returns:
+</p>
+<ul>
+  <li><strong>Category:</strong> One of the 6 exact BookLeaf categories.</li>
+  <li><strong>Priority:</strong> <code>Critical</code>, <code>High</code>, <code>Medium</code>, or <code>Low</code>.</li>
+  <li><strong>Priority Reason:</strong> 1-sentence rationale based on financial urgency and author sentiment.</li>
+  <li><strong>Draft Response:</strong> A customized, empathetic draft addressed to the author citing relevant BookLeaf policies.</li>
+</ul>
+
+<h3>C. Graceful Degradation & Resilience</h3>
+<p>
+If the OpenAI API is unreachable, invalid, or rate-limited, ticket creation <strong>never fails</strong>. The backend automatically switches to the built-in deterministic BookLeaf Knowledge Engine in &lt;10ms, guaranteeing 100% operational uptime.
+</p>
+
+<h2>5. REST API Reference</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Endpoint</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/health</code></td>
+      <td>Verifies backend API, database connectivity, and active AI engine.</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/authors</code></td>
+      <td>Fetches all seeded authors.</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/books?authorId={id}</code></td>
+      <td>Retrieves books (filtered by author or full catalog).</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/tickets?authorId={id}</code></td>
+      <td>Retrieves tickets (author view or full admin triage queue).</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/tickets</code></td>
+      <td>Raises a support ticket; triggers automated AI triage.</td>
+    </tr>
+    <tr>
+      <td><code>PATCH</code></td>
+      <td><code>/api/tickets/:id</code></td>
+      <td>Updates ticket status, overrides category/priority, or assigns agent.</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/tickets/:id/messages</code></td>
+      <td>Appends a message to the conversation thread.</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/tickets/:id/internal-notes</code></td>
+      <td>Adds a staff-only internal note (hidden from author).</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/ai/classify</code></td>
+      <td>AI classification &amp; draft response generation endpoint.</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/reset</code></td>
+      <td>Resets and re-seeds database to official sample state.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Brief Approach Write-Up (Priorities, Trade-offs & Production Evolution)</h2>
+
+<h3>What Was Prioritised</h3>
+<ol>
+  <li><strong>Factual Accuracy over Chatbot Generic Fluff:</strong> Authors inquiring about money or defective prints require exact figures and SLA commitments. The AI is strictly bound to BookLeaf's operating handbook.</li>
+  <li><strong>Human-in-the-Loop Admin Empowerment:</strong> Operations leads retain complete authority. AI drafts the initial response and calculates urgency scores, but staff can override classifications and edit messages with a single click.</li>
+  <li><strong>Enterprise UX:</strong> Fast page loads, zero hydration warnings, and responsive layout across mobile and desktop.</li>
+</ol>
+
+<h3>Trade-offs Made</h3>
+<ul>
+  <li><strong>File Attachments:</strong> Implemented as UI-only with file metadata preview to eliminate AWS S3 bucket configuration requirements for local testing.</li>
+  <li><strong>Adaptive Polling vs WebSockets:</strong> Used a lightweight 4-second polling engine. This avoids WebSocket disconnect edge-cases in serverless hosting (Vercel) while delivering immediate, near-real-time updates.</li>
+</ul>
+
+<h3>Production Evolution Roadmap</h3>
+<ol>
+  <li><strong>RAG Knowledge Base:</strong> Vectorize publisher agreements and partner print specs (Repro India, Epitome Books) into a vector database (e.g., Pinecone / pgvector) to retrieve tier-specific clauses (Standard Free vs Bestseller Breakthrough).</li>
+  <li><strong>Direct Retailer Sync APIs:</strong> Integrate with Amazon SP-API and Flipkart Marketplace APIs to trigger instant ASIN inventory re-syncs directly from ticket actions.</li>
+  <li><strong>Automated Accounting Link:</strong> Connect approved royalty resolutions to financial webhooks (Razorpay / NEFT) to disburse verified balances automatically.</li>
+</ol>
+
+<hr style="border: none; border-top: 1px solid #e2e8f0; margin-top: 30px;">
+<p style="font-size: 9.5pt; color: #6b7280; text-align: center;">
+Submitted by Prathamesh Mathapati for the BookLeaf Publishing Technical Evaluation.
+</p>
+
+</body>
+</html>
