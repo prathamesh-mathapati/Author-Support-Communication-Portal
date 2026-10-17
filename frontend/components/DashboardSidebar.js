@@ -13,6 +13,7 @@ import {
   TicketIcon,
   CurrencyRupeeIcon,
   AlertCircleIcon,
+  LogOutIcon,
   XIcon,
 } from './Icons.js';
 
@@ -35,6 +36,7 @@ export default function DashboardSidebar({
   totalTicketCount = 0,
   booksCount = 0,
   onOpenRoyaltyCalc,
+  onSignOut,
 }) {
   const getAuthorInitials = (name) => {
     if (!name) return 'BL';
@@ -285,6 +287,14 @@ export default function DashboardSidebar({
                 title="Reset Official Sample Data"
               >
                 <RefreshCwIcon className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={onSignOut}
+                className="p-1.5 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition"
+                title="Sign Out"
+              >
+                <LogOutIcon className="w-4 h-4" />
               </button>
             </div>
           </div>

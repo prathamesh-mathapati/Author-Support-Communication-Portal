@@ -185,19 +185,23 @@ npm run dev
 
 ## 6. Demo & Testing Guide
 
-For quick evaluation, use the controls in the top navigation bar:
-1. **Portal Switcher**: Toggle between **Author Portal** and **Admin Ops Portal**.
-2. **Author Quick-Switcher**: Select any of the 10 seeded authors:
-   - **Ananya Roy**: 4-month delayed royalty scenario.
-   - **Vikram Mehta**: Defective printing (blurry images, misaligned margins).
-   - **Arjun Patel**: Critical ISBN mismatch on Amazon.
-   - **Dr. Priya Nair**: Amazon India "Currently Unavailable" stock sync lag.
-   - **Kabir Das**: Book in typesetting phase for 3 weeks.
-   - **Sneha Sen**: Low royalty breakdown explanation (200 copies, ₹3,000 received).
-   - **Meera Krishnan / Neha Joshi**: Under-threshold ₹1,000 rollover & in-production books.
-3. **Submit a Ticket**: Click "Raise Support Query", select any preset button, and submit.
-4. **Switch to Admin Portal**: Inspect the new ticket, observe the AI classification and priority score, review/edit the knowledge-base AI draft, and click "Send Response to Author".
-5. **Switch back to Author Portal**: Notice the admin response is immediately visible in the ticket thread without reloading.
+### Test Login Credentials
+The application features email-based authentication as required by Section A:
+
+| Portal Role | Test Email | Test Password | Notes |
+|---|---|---|---|
+| **Author Portal** | `priya.sharma@email.com` | `password123` | Or any seeded author email (e.g. `rohit.kapoor@email.com`) |
+| **Operations Desk (Admin)** | `admin@bookleaf.com` | `admin123` | Full access to triage queue and overrides |
+
+*Evaluator Shortcut:* The Login Page includes **"Quick Evaluator Demo Access"** buttons to log in as Author or Admin with a single click. A **Sign Out** button in the sidebar footer allows returning to the login screen at any time.
+
+### Walkthrough Steps:
+1. **Log in as Author**: Use `priya.sharma@email.com` or click the Author quick demo button.
+2. **Review Catalog & Royalties**: Inspect published books, total sales, ₹80/20 net-profit split, and pending payouts.
+3. **Submit a Ticket**: Click "Raise Support Query", pick a scenario preset, and submit.
+4. **Sign Out & Log in as Admin**: Use `admin@bookleaf.com` or click the Operations Desk demo button.
+5. **Triage & Reply**: Review the incoming ticket, verify AI auto-classification and priority score, edit the Knowledge-Base grounded response draft, and send it.
+6. **Return to Author**: Observe the real-time update in the conversation thread.
 
 ---
 

@@ -7,6 +7,7 @@ import AuthorDashboard from '../components/AuthorPortal/AuthorDashboard.js';
 import AdminDashboard from '../components/AdminPortal/AdminDashboard.js';
 import RoyaltyCalculatorModal from '../components/AuthorPortal/RoyaltyCalculatorModal.js';
 import SubmitTicketModal from '../components/AuthorPortal/SubmitTicketModal.js';
+import LoginPage from '../components/LoginPage.js';
 import { api } from '../lib/api.js';
 import { CheckCircleIcon, AlertCircleIcon, RefreshCwIcon } from '../components/Icons.js';
 
@@ -30,6 +31,8 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const [mounted, setMounted] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
     setMounted(true);
@@ -43,6 +46,23 @@ export default function Home() {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
+      }
+
+      try {
+        const savedAuth = localStorage.getItem('bookleaf_auth');
+        if (savedAuth) {
+          const parsed = JSON.parse(savedAuth);
+          if (parsed && parsed.role) {
+            setIsAuthenticated(true);
+            setCurrentUser(parsed.user);
+            setCurrentRole(parsed.role);
+            if (parsed.author) {
+              setSelectedAuthor(parsed.author);
+            }
+          }
+        }
+      } catch {
+        // ignore
       }
     }
   }, []);
@@ -246,6 +266,35 @@ export default function Home() {
     }
   };
 
+  const handleLogin = ({ role, author, user }) => {
+    setIsAuthenticated(true);
+    setCurrentUser(user);
+    setCurrentRole(role);
+    if (role === 'author' && author) {
+      setSelectedAuthor(author);
+      setActiveAuthorView('overview');
+    } else {
+      setActiveAdminView('all');
+    }
+    try {
+      localStorage.setItem('bookleaf_auth', JSON.stringify({ role, author, user }));
+    } catch {
+      // ignore
+    }
+    showToast(`Signed in as ${user?.name || (role === 'admin' ? 'Operations Lead' : 'Author')}.`);
+  };
+
+  const handleSignOut = () => {
+    setIsAuthenticated(false);
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem('bookleaf_auth');
+    } catch {
+      // ignore
+    }
+    showToast('Signed out of BookLeaf Portal.');
+  };
+
   const currentView = currentRole === 'author' ? activeAuthorView : activeAdminView;
   const setCurrentView = (v) => {
     if (currentRole === 'author') {
@@ -255,30 +304,8 @@ export default function Home() {
     }
   };
 
-  if ((isLoading || !mounted) && authors.length === 0) {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950 font-sans text-zinc-900 dark:text-zinc-100">
-        <div className="text-center p-8 max-w-sm w-full mx-4 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-xl space-y-5">
-          <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
-            <div className="w-8 h-8 border-3 border-white border-t-transparent rounded-full animate-spin" />
-          </div>
-          <div>
-            <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-50">
-              BookLeaf Publishing
-            </h2>
-            <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold mt-1">
-              Author Support & Communication Portal
-            </p>
-            <p className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-2">
-              Loading live catalog, author profiles & triage queue from API...
-            </p>
-          </div>
-          <div className="w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-            <div className="h-full bg-indigo-600 rounded-full animate-pulse" style={{ width: '85%' }} />
-          </div>
-        </div>
-      </div>
-    );
+  if (!isAuthenticated && mounted) {
+    return <LoginPage authors={authors} onLogin={handleLogin} />;
   }
 
   return (
@@ -329,6 +356,7 @@ export default function Home() {
         totalTicketCount={tickets.length}
         booksCount={authorBooks.length}
         onOpenRoyaltyCalc={() => setIsRoyaltyCalcOpen(true)}
+        onSignOut={handleSignOut}
       />
 
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden md:pl-72">

@@ -38,7 +38,12 @@ import {
   LayoutDashboard,
   Bell,
   Menu,
+  LogOut,
 } from 'lucide-react';
+
+export function LogOutIcon({ className = 'w-5 h-5', size = 20 }) {
+  return <LogOut className={className} size={size} />;
+}
 
 export function BookOpenIcon({ className = 'w-5 h-5', size = 20 }) {
   return <BookOpen className={className} size={size} />;
